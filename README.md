@@ -1,12 +1,13 @@
 # TaskFlow — клієнтська частина
 
-Клієнт системи управління задачами TaskFlow (ЛР 4–6 з ОК «Вебпрограмування»), що працює з сервером [web-labs-api](https://github.com/ЛОГІН/web-labs-api) (ЛР 1–3).
+Клієнт системи управління задачами TaskFlow (ЛР 4–6 з ОК «Вебпрограмування»), що працює з сервером [web-labs-api](https://github.com/ScreechManOne/web-labs-api) (ЛР 1–3).
 
-**Автор:** Подзюбанчук Тимур Артемович, група ІПЗ-41 · email: ВАШ_EMAIL · GitHub: ЛОГІН
+**Автор:** Подзюбанчук Тимур Артемович, група ІПЗ-41 · GitHub: [ScreechManOne](https://github.com/ScreechManOne)
 
 ## Демо
-- Клієнт: https://taskflow-podziubanchuk.vercel.app *(замінити після деплою)*
-- Сервер: https://ВАШ-СЕРВЕР.onrender.com · Swagger: https://ВАШ-СЕРВЕР.onrender.com/api/docs
+- Клієнт (Vercel): https://web-labs-client.vercel.app
+- Сервер (Render): https://taskflow-api-tu3a.onrender.com · Swagger: https://taskflow-api-tu3a.onrender.com/api-docs
+- Безкоштовний сервер Render засинає без запитів: перший вхід може тривати до хвилини.
 - Тестовий вхід: `timur@taskflow.local` / `Password123` (адміністратор: `admin@taskflow.local` / `Password123`)
 
 ## Предметна область і мета
@@ -84,6 +85,7 @@ src/
 |---|---|
 | Головна | ![Головна](screenshots/home.png) |
 | Дашборд з канбан-дошкою | ![Дашборд](screenshots/dashboard.png) |
+| Стрічка задач (пошук, нескінченна прокрутка) | ![Задачі](screenshots/tasks.png) |
 | CRUD користувачів | ![Користувачі](screenshots/users.png) |
 | Форма створення з валідацією | ![Форма](screenshots/user-create.png) |
 | Оновлення в реальному часі (два вікна) | ![Realtime](screenshots/realtime.png) |
@@ -92,9 +94,11 @@ src/
 ## Продуктивність (Lighthouse, розгорнута версія)
 | Performance | Accessibility | Best Practices | SEO | Initial JS (gzip) | LCP | INP | CLS |
 |---|---|---|---|---|---|---|---|
-| __ | __ | __ | __ | __ КБ | __ с | __ мс | __ |
+| __ | __ | __ | __ | ≈ 181 КБ | __ с | __ мс | __ |
 
-*(заповнити після вимірювання в DevTools → Lighthouse)*
+Початковий JS: `react` 81,3 КБ + `index` 99,7 КБ (gzip, з `vite build`); решта сторінок завантажується ліниво (`React.lazy`).
+
+*(оцінки Lighthouse: DevTools → Lighthouse → Analyze page load на https://web-labs-client.vercel.app/)*
 
 ## Безпека
 JWT access-токен (15 хв) + refresh-токен з ротацією і виявленням повторного використання; паролі — Argon2id; CORS лише для `FRONTEND_URL`; валідація даних на сервері й клієнті (Zod); Prisma захищає від SQL-ін'єкцій; React екранує виведення (XSS); helmet; rate limiting для API, входу та WebSocket-подій. Секрети не зберігаються у `VITE_*` змінних.
