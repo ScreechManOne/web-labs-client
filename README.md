@@ -92,13 +92,15 @@ src/
 | Темна тема | ![Темна тема](screenshots/dark.png) |
 
 ## Продуктивність (Lighthouse, розгорнута версія)
-| Performance | Accessibility | Best Practices | SEO | Initial JS (gzip) | LCP | INP | CLS |
-|---|---|---|---|---|---|---|---|
-| __ | __ | __ | __ | ≈ 181 КБ | __ с | __ мс | __ |
+Замір: Lighthouse 13.7 через [PageSpeed Insights](https://pagespeed.web.dev/analysis/https-web-labs-client-vercel-app/d9n7vhuo37emzr6za68b4j?form_factor=mobile), мобільний профіль (Moto G Power, повільний 4G), 08.12.2026.
 
-Початковий JS: `react` 81,3 КБ + `index` 99,7 КБ (gzip, з `vite build`); решта сторінок завантажується ліниво (`React.lazy`).
+| Performance | Accessibility | Best Practices | SEO | Initial JS (gzip) | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| 99 | 100 | 100 | 91 | ≈ 181 КБ | 0,9 с | 2,0 с | 10 мс | 0 |
 
-*(оцінки Lighthouse: DevTools → Lighthouse → Analyze page load на https://web-labs-client.vercel.app/)*
+INP у лабораторному замірі Lighthouse не вимірюється (потрібні реальні взаємодії користувачів); його лабораторний відповідник — Total Blocking Time. Початковий JS: `react` 81,3 КБ + `index` 99,7 КБ (gzip, з `vite build`); решта сторінок завантажується ліниво (`React.lazy`).
+
+![Lighthouse](screenshots/lighthouse.png)
 
 ## Безпека
 JWT access-токен (15 хв) + refresh-токен з ротацією і виявленням повторного використання; паролі — Argon2id; CORS лише для `FRONTEND_URL`; валідація даних на сервері й клієнті (Zod); Prisma захищає від SQL-ін'єкцій; React екранує виведення (XSS); helmet; rate limiting для API, входу та WebSocket-подій. Секрети не зберігаються у `VITE_*` змінних.
